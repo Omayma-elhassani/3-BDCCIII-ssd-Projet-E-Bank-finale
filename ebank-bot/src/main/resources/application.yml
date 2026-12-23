@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: ebank-bot
+  main:
+    web-application-type: none
+  config:
+    # Fichier local ignoré par Git : voir secrets.properties.example
+    import: optional:file:./secrets.properties
+telegram:
+  token: ${TELEGRAM_TOKEN:}
+credit:
+  url: http://localhost:8058
+keycloak:
+  token-url: http://localhost:8180/realms/ebank/protocol/openid-connect/token
+  client-id: ebank-bot
+  # Valeur de démonstration du realm local importé.
+  client-secret: ${BOT_CLIENT_SECRET:secret-local-de-demo}

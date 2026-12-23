@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: customer-service
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: jdbc:h2:file:./donnees/customer-db
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ebank
+server:
+  port: 8056
+eureka:
+  instance:
+    hostname: localhost

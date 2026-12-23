@@ -4,7 +4,9 @@ target/
 .vscode/
 node_modules/
 dist/
+.angular/
 .env
 *.log
 *.mv.db
 donnees/
+secrets.properties

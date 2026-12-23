@@ -9,7 +9,23 @@ spring:
             - id: credits
               uri: lb://credit-service
               predicates:
-                - Path=/api/credits/**
+                - Path=/api/credits/**,/api/telegram/**
+            - id: notifications
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/notifications
+            - id: audit
+              uri: lb://audit-service
+              predicates:
+                - Path=/api/audit/**
+            - id: clients
+              uri: lb://customer-service
+              predicates:
+                - Path=/api/clients/**
+            - id: comptes
+              uri: lb://ebank-service
+              predicates:
+                - Path=/api/comptes/**
           globalcors:
             cors-configurations:
               '[/**]':

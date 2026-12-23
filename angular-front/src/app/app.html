@@ -1,0 +1,13 @@
+<header class="entete">
+  <a routerLink="/" class="marque">E-Bank</a>
+  <nav aria-label="Navigation principale">
+    @for (lien of liens; track lien.url) {
+      <a [routerLink]="lien.url" routerLinkActive="actif" ariaCurrentWhenActive="page">{{ lien.titre }}</a>
+    }
+  </nav>
+  <div class="profil">
+    <span>{{ auth.nom }}</span>
+    <button type="button" class="discret" (click)="auth.deconnecter()">Se déconnecter</button>
+  </div>
+</header>
+<main><router-outlet /></main>

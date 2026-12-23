@@ -1,5 +1,6 @@
 package net.elhassani.credit.securite;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -26,6 +27,10 @@ public class SecuriteConfig {
                 .csrf(c -> c.disable())
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(a -> a
+                        // Réponses asynchrones et page d'erreur d'une requête déjà contrôlée.
+                        .dispatcherTypeMatchers(DispatcherType.ASYNC, DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/mcp").hasRole("BOT")
+                        .requestMatchers("/api/telegram/**").hasRole("CLIENT")
                         .requestMatchers(HttpMethod.POST, "/api/credits").hasRole("CLIENT")
                         .requestMatchers("/api/credits/mes-demandes").hasRole("CLIENT")
                         .requestMatchers(HttpMethod.GET, "/api/credits").hasRole("CONSEILLER")

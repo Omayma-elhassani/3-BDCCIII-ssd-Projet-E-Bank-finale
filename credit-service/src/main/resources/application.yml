@@ -1,6 +1,14 @@
 spring:
   application:
     name: credit-service
+  mvc:
+    problemdetails:
+      enabled: true
+  ai:
+    mcp:
+      server:
+        name: credit-service
+        protocol: STREAMABLE
   datasource:
     url: jdbc:h2:file:./donnees/credit-db
     username: sa

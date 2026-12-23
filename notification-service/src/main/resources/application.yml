@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: notification-service
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: jdbc:h2:file:./donnees/notification-db
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-service
+      # Au premier démarrage, lire aussi les décisions déjà publiées.
+      auto-offset-reset: earliest
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ebank
+server:
+  port: 8059
+eureka:
+  instance:
+    hostname: localhost

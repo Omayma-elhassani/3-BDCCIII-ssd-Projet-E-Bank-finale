@@ -26,10 +26,10 @@ public class CreditController {
 
     public record Decision(@NotNull Boolean acceptee, @NotBlank @Size(max = 255) String motif) { }
 
-    public record DemandeVue(String reference, BigDecimal montant, int dureeMois, Canal canal,
+    public record DemandeVue(String reference, String clientId, BigDecimal montant, int dureeMois, Canal canal,
                              StatutDemande statut, Instant dateDepot, Instant dateDecision, String motif) {
         static DemandeVue de(DemandeCredit d) {
-            return new DemandeVue(d.getReference(), d.getMontant(), d.getDureeMois(), d.getCanal(),
+            return new DemandeVue(d.getReference(), d.getClientId(), d.getMontant(), d.getDureeMois(), d.getCanal(),
                     d.getStatut(), d.getDateDepot(), d.getDateDecision(), d.getMotif());
         }
     }
