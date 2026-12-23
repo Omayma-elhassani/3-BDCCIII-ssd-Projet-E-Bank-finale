@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: credit-service
+  datasource:
+    url: jdbc:h2:file:./donnees/credit-db
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      properties:
+        max.block.ms: 5000
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ebank
+server:
+  port: 8058
+eureka:
+  instance:
+    hostname: localhost

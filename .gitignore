@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+.vscode/
+node_modules/
+dist/
+.env
+*.log
+*.mv.db
+donnees/
