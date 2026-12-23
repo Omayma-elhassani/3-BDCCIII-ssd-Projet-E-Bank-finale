@@ -68,26 +68,7 @@ Les deux canaux utilisent le même microservice, les mêmes règles et la même 
 
 ## 3. Architecture
 
-```mermaid
-flowchart LR
-    client([Client]) --> ang[Angular :4200]
-    conseiller([Conseiller]) --> ang
-    client --> tg[Telegram]
-    ang -- "connexion OIDC" --> kc[Keycloak :8180]
-    ang -- "API + jeton" --> gw[Gateway :9999]
-    gw --> credit[credit-service :8058]
-    gw --> notif[notification-service :8059]
-    gw --> audit[audit-service :8060]
-    gw --> cust[customer-service :8056]
-    gw --> compte[ebank-service :8057]
-    tg <--> bot[ebank-bot]
-    bot -- "jeton BOT" --> kc
-    bot --> mcp{{Outils MCP}}
-    mcp --> credit
-    credit -- "credit.depots / credit.decisions" --> kafka[(Kafka :9092)]
-    kafka -- "décisions" --> notif
-    kafka -- "dépôts et décisions" --> audit
-```
+![Architecture générale du projet E-Bank](docs/architecture-generale.png)
 
 | Module | Port | Rôle |
 |---|---|---|
